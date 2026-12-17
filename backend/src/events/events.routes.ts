@@ -12,6 +12,7 @@ import {
 
 import {
     authenticateToken,
+    optionalAuthenticateToken,
     requireRole
 } from "../middleware/auth.middleware";
 
@@ -26,7 +27,11 @@ router.get(
 
 router.get("/", getEvents);
 
-router.get("/:id", getEventById);
+router.get(
+    "/:id",
+    optionalAuthenticateToken,
+    getEventById
+);
 
 router.post(
     "/",

@@ -46,17 +46,20 @@ export const createEvent = async (
             !description ||
             !event_date ||
             !event_time ||
-            !location ||
-            !capacity
+            !location
         ) {
             return res.status(400).json({
                 message: "Усі поля є обов'язковими"
             });
         }
 
-        if (Number(capacity) <= 0) {
+        if (
+            typeof capacity !== "number" ||
+            !Number.isInteger(capacity) ||
+            capacity <= 0
+        ) {
             return res.status(400).json({
-                message: "Кількість місць повинна бути більшою за 0"
+                message: "Кількість місць повинна бути додатним цілим числом"
             });
         }
 
@@ -173,8 +176,23 @@ export const getEventById = async (
             });
         }
 
+        const event = result.rows[0];
+
+        if (
+            event.status === "draft" &&
+            (
+                !req.user ||
+                req.user.role !== "organizer" ||
+                event.organizer_id !== req.user.id
+            )
+        ) {
+            return res.status(404).json({
+                message: "Захід не знайдено"
+            });
+        }
+
         res.json({
-            event: result.rows[0]
+            event
         });
     } catch (error) {
         console.error("Get event error:", error);
@@ -237,17 +255,20 @@ export const updateEvent = async (
             !description ||
             !event_date ||
             !event_time ||
-            !location ||
-            !capacity
+            !location
         ) {
             return res.status(400).json({
                 message: "Усі поля є обов'язковими"
             });
         }
 
-        if (Number(capacity) <= 0) {
+        if (
+            typeof capacity !== "number" ||
+            !Number.isInteger(capacity) ||
+            capacity <= 0
+        ) {
             return res.status(400).json({
-                message: "Кількість місць повинна бути більшою за 0"
+                message: "Кількість місць повинна бути додатним цілим числом"
             });
         }
 

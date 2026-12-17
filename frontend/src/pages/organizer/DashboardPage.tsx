@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -38,7 +39,35 @@ function DashboardPage() {
     };
 
     useEffect(() => {
-        loadEvents();
+        let active = true;
+
+        const fetchEvents = async () => {
+            try {
+                const data = await apiRequest("/events/my");
+
+                if (active) {
+                    setEvents(data.events || []);
+                }
+            } catch (error) {
+                if (active) {
+                    setError(
+                        error instanceof Error
+                            ? error.message
+                            : "Не вдалося завантажити заходи"
+                    );
+                }
+            } finally {
+                if (active) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        fetchEvents();
+
+        return () => {
+            active = false;
+        };
     }, []);
 
     const getStatusLabel = (
@@ -164,9 +193,7 @@ function DashboardPage() {
                             >
                                 <div className="organizer-event-main">
                                     <div className="event-status">
-                                        {getStatusLabel(
-                                            event.status
-                                        )}
+                                        {getStatusLabel(event.status)}
                                     </div>
 
                                     <h2 className="event-title">
@@ -179,33 +206,22 @@ function DashboardPage() {
 
                                     <div className="event-info">
                                         <div>
-                                            <strong>
-                                                Дата:
-                                            </strong>{" "}
+                                            <strong>Дата:</strong>{" "}
                                             {event.event_date}
                                         </div>
 
                                         <div>
-                                            <strong>
-                                                Час:
-                                            </strong>{" "}
-                                            {event.event_time.slice(
-                                                0,
-                                                5
-                                            )}
+                                            <strong>Час:</strong>{" "}
+                                            {event.event_time.slice(0, 5)}
                                         </div>
 
                                         <div>
-                                            <strong>
-                                                Місце:
-                                            </strong>{" "}
+                                            <strong>Місце:</strong>{" "}
                                             {event.location}
                                         </div>
 
                                         <div>
-                                            <strong>
-                                                Місць:
-                                            </strong>{" "}
+                                            <strong>Місць:</strong>{" "}
                                             {event.capacity}
                                         </div>
                                     </div>
@@ -225,9 +241,7 @@ function DashboardPage() {
                                         <button
                                             className="btn btn-primary"
                                             onClick={() =>
-                                                handlePublish(
-                                                    event.id
-                                                )
+                                                handlePublish(event.id)
                                             }
                                         >
                                             Опублікувати
@@ -238,9 +252,7 @@ function DashboardPage() {
                                         <button
                                             className="btn btn-primary"
                                             onClick={() =>
-                                                handleComplete(
-                                                    event.id
-                                                )
+                                                handleComplete(event.id)
                                             }
                                         >
                                             Завершити

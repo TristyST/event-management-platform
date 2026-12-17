@@ -2,8 +2,7 @@ import { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import pool from "../db/database";
-
-const JWT_SECRET = process.env.JWT_SECRET || "development_secret";
+import JWT_SECRET from "../config/jwt";
 
 const INVALID_CREDENTIALS_MESSAGE = "Неправильний email або пароль";
 

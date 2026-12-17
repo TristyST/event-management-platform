@@ -1,3 +1,4 @@
+
 import { Link, useNavigate } from "react-router-dom";
 
 function Header() {
@@ -6,16 +7,18 @@ function Header() {
     const token = localStorage.getItem("token");
     const userData = localStorage.getItem("user");
 
-    let user: {
-        name: string;
-        role: "participant" | "organizer";
-    } | null = null;
-
-    try {
-        user = userData ? JSON.parse(userData) : null;
-    } catch {
-        user = null;
-    }
+    const user = (() => {
+        try {
+            return userData
+                ? JSON.parse(userData) as {
+                    name: string;
+                    role: "participant" | "organizer";
+                }
+                : null;
+        } catch {
+            return null;
+        }
+    })();
 
     const handleLogout = () => {
         localStorage.removeItem("token");

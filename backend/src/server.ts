@@ -1,6 +1,9 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
 import express from "express";
 import cors, { CorsOptions } from "cors";
-import dotenv from "dotenv";
 
 import pool from "./db/database";
 
@@ -8,8 +11,6 @@ import authRoutes from "./auth/auth.routes";
 import eventsRoutes from "./events/events.routes";
 import registrationsRoutes from "./registrations/registrations.routes";
 import feedbackRoutes from "./feedback/feedback.routes";
-
-dotenv.config();
 
 const app = express();
 

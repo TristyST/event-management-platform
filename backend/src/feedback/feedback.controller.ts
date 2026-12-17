@@ -22,9 +22,14 @@ export const createFeedback = async (
             });
         }
 
-        if (!rating || Number(rating) < 1 || Number(rating) > 5) {
+        if (
+            typeof rating !== "number" ||
+            !Number.isInteger(rating) ||
+            rating < 1 ||
+            rating > 5
+        ) {
             return res.status(400).json({
-                message: "Оцінка повинна бути від 1 до 5"
+                message: "Оцінка повинна бути цілим числом від 1 до 5"
             });
         }
 
